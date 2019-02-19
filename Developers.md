@@ -28,6 +28,8 @@ One of the main areas where the application could be augmented is by adding addi
 * The `src/main/resources/` directory has messages for most of the application
 * The `src/main/resources/static/js/i18n/` directory has messages specifically used on the client by jQuery
 
+Each of these directories would contain multiple `messages_xx.properties` files, one for each language, with a **default** `messages.properties` which is used for US English.
+
 To add a new message to the application, each of these files must be duplicated. This is done by creating a new file named `messages_LANGCODE.properties`, where `LANGCODE` is the 2-letter code for that language. For example, if German is to be supported, for which the language code is `de`, then `messages_de.properties` must be created.
 
 To ensure that all properties are covered, the contents of the default `messages.properties` file should be copied and pasted into the new property file, and then the English strings translated into the new language.
