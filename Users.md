@@ -50,15 +50,6 @@ Take the following steps:
 Once the ZIP file is downloaded, it can be extracted onto your local machine. Within the ZIP is a good amount of content, including an embedded ZIP of media, which can also be extracted at this time. Once the ZIP(s) are extracted, the following structure will exist:
 
 ```
-- messages.xml
-media
-  - images and videos are located here
-posts
-  - posts.xml
-  html
-    - html versions of posts
-
-
 main/
 ├── messages.xml
 ├── media/
