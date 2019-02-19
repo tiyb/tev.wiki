@@ -62,7 +62,7 @@ main/
 
 The images and videos in the `media` folder are named according to the post within whey they fall; example, for a post #123 with a video, there will be `123.mp4`. Imaages, for some reason, are all duplicated, so a post #123 with two JPG images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`. For some reason, the images `123_0.jpg` and `123_2.jpg` are duplicates of each other, as are `123_1.jpg` and `123_3.jpg`. Same size and dimensions, same colour depths; they're just duplicates.)
 
-The HTML documents in the `html` folder are also named according to the post number, so post #123 will have a file named 123.html. These files are ignored by TEV.
+The HTML documents in the `html` folder are also named according to the post number, so post #123 will have a file named 123.html. These files are ignored by TEV. They also make no reference to the images/videos in the `media` folder, but instead reference the files as they're stored on Tumblr's servers.
 
 # Download the TEV application
 
@@ -90,11 +90,11 @@ This will start the underlying **Spring Boot** technology, and a number of messa
 Started TevApplication in 1.322 seconds (JVM running for 2380.857)
 ```
 
-Do not close the command prompt at this point, as it needs to continue running.
+*Do not* close the command prompt at this point, as it needs to continue running.
 
 Once this message has appeared, open a web browser (any *should* do, though Firefox seems to have issues with media; Chrome is recommended), and navigate to `http://localhost:8080`, which should present a page, indicating that there are no posts yet.
 
-## Troubleshooting
+### Troubleshooting
 
 The application runs via a web server, which it assumes will run on port `8080`. If the machine already has a web server running, however, port `8080` may already be used up. If this is the case, the application can be forced to use another port. For example, to have it run on port 8090, use the following to start the application instead:
 
@@ -110,6 +110,8 @@ When you're done working with the application, go back to the command prompt and
 HikariPool-3 - Shutdown initiated...
 HikariPool-3 - Shutdown completed.
 ```
+
+Data saved by the application will be retained; when it is restarted (by executing the `java -jar ...` command above), the data will still be there.
 
 # Import the content into the application
 
