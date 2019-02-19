@@ -60,7 +60,7 @@ main/
     └── html versions of posts
 ```
 
-The images and videos in the `media` folder are named according to the post within whey they fall; example, for a post #123 with a video, there will be `123.mp4`. Imaages, for some reason, are all duplicated, so a post #123 with two images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`.
+The images and videos in the `media` folder are named according to the post within whey they fall; example, for a post #123 with a video, there will be `123.mp4`. Imaages, for some reason, are all duplicated, so a post #123 with two JPG images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`. For some reason, the images `123_0.jpg` and `123_2.jpg` are duplicates of each other, as are `123_1.jpg` and `123_3.jpg`. Same size and dimensions, same colour depths; they're just duplicates.)
 
 The HTML documents in the `html` folder are also named according to the post number, so post #123 will have a file named 123.html. These files are ignored by TEV.
 
