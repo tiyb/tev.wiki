@@ -1,1 +1,167 @@
 This section of the wiki is intended for TEV Users. A separate section of the wiki is dedicated to [potential] TEV Developers.
+
+Using the application follows a few steps, each of which is described in more detail here.
+
+1. Download and install a JRE (if necessary)
+1. Export the Tumblr Blog, and download the `ZIP`
+1. Download the TEV application (`JAR` file)
+1. Import the content into the application
+1. Use TEV
+
+Each of these is described below.
+
+# Download and install a Java Runtime Environment
+
+Technically, this doesn't need to be the first step. However, since *some* technical know-how is required to run TEV (unfortunately), this is a good place to start, since the users who cannot complete this step won't be able to use the application anyway.
+
+This step may not be required; to find out, check what version of Java is installed. Open a command prompt, and type the following:
+
+```
+java -version
+```
+
+If Java is already installed, a message similar to the following should be shown:
+
+```
+C:\Users\username>java -version
+java version "1.8.0_201"
+Java(TM) SE Runtime Environment (build 1.8.0_201-b09)
+Java HotSpot(TM) 64-bit Server VM (build 25.201-b09, mixed mode)
+```
+
+The exact build of the JRE isn't important, as long as the version number is 1.8 or higher.
+
+If Java isn't installed, or if the version is less than 1.8, it can be downloaded from [Oracle's website](https://www.java.com/en/download/).
+
+Where possible, choose the **64-bit** or **32-bit** version of Java according to your machine; i.e. 64-bit Java should be installed on 64-bit Windows.
+
+# Export the Tumblr Blog
+
+Tumblr provides a facility for exporting a user's content, including blog posts and conversations from their messaging system. It only works from their website, not any of the mobile versions of the site.
+
+Take the following steps:
+
+1. Open Tumblr on a web browser, and log in if necessary
+1. Go to the **Settings** page: Click the icon of a person in the top right-hand corner of the page; Choose the Settings menu; Along the right side of the page there will be various options (Account, Dashboard, Notifications, ...), along with a list of one or more blogs (depending how many the user has created); click the appropriate blog.
+1. At the bottom of the settings page for the blog will be a button to **Export** the blog; click it.
+1. Tumblr will begin the process of exporting the blog. This will take time; depending on the blog size, it could be two or three days before the export is ready.
+1. When the export is complete (Tumblr will send a notification to the registered email address), a new button will appear at the bottom of the same settings page, to download the blog. Click it to download the export, which will be a big `ZIP` file.
+
+Once the ZIP file is downloaded, it can be extracted onto your local machine. Within the ZIP is a good amount of content, including an embedded ZIP of media, which can also be extracted at this time. Once the ZIP(s) are extracted, the following structure will exist:
+
+```
+- messages.xml
+media
+  - images and videos are located here
+posts
+  - posts.xml
+  html
+    - html versions of posts
+
+
+main/
+├── messages.xml
+├── media/
+│   └── images and videos are located here
+├── posts/
+│   └── posts.xml
+└── html/
+    └── html versions of posts
+```
+
+The images and videos in the `media` folder are named according to the post within whey they fall; example, for a post #123 with a video, there will be `123.mp4`. Imaages, for some reason, are all duplicated, so a post #123 with two images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`.
+
+The HTML documents in the `html` folder are also named according to the post number, so post #123 will have a file named 123.html. These files are ignored by TEV.
+
+# Download the TEV application
+
+With the export downloaded from Tumblr, the TEV application can be downloaded. Navigate to the [TEV Releases page](https://github.com/tiyb/tev/releases) and download the `JAR` file for the latest release. (You can also go directly to the [latest release](https://github.com/tiyb/tev/releases/latest).)
+
+Download the `JAR` file anywhere on the local computer; the specific location doesn't matter, *except* that it will be creating a small data store of all of the information it gathers about the blog, so it might be a good idea to download it to a drive with enough disk space to run.
+
+## Run the application
+
+Once the application has been downloaded, it can be run. Open a command prompt, and navigate to the directory where the `JAR` was downloaded, and then run the following:
+
+```
+java -jar <jarname>.jar
+```
+
+For example, if the file downloaded was named `tev-v2.0.0-alpha.jar`, then the following command would be executed:
+
+```
+java -jar tev-v2.0.0-alpha.jar
+```
+
+This will start the underlying **Spring Boot** technology, and a number of messages will scroll by, until a message that looks similar to the following appears:
+
+```
+Started TevApplication in 1.322 seconds (JVM running for 2380.857)
+```
+
+Do not close the command prompt at this point, as it needs to continue running.
+
+Once this message has appeared, open a web browser (any *should* do, though Firefox seems to have issues with media; Chrome is recommended), and navigate to `http://localhost:8080`, which should present a page, indicating that there are no posts yet.
+
+## Troubleshooting
+
+The application runs via a web server, which it assumes will run on port `8080`. If the machine already has a web server running, however, port `8080` may already be used up. If this is the case, the application can be forced to use another port. For example, to have it run on port 8090, use the following to start the application instead:
+
+```
+java -Dserver.port=8090 -jar tev-v2.0.0-alpha.jar
+```
+
+## Stop the application
+
+When you're done working with the application, go back to the command prompt and press *Ctrl+c* to stop it. A couple of additional messages will appear, similar to the following, and then the application will be shut down:
+
+```
+HikariPool-3 - Shutdown initiated...
+HikariPool-3 - Shutdown completed.
+```
+
+# Import the content into the application
+
+Now that the application is up and running, Tumblr content can be imported into the application. Go to the **Settings** page (via the menu in the application's header). There are a few pieces here to fill in:
+
+## Post View Settings
+
+These settings control how posts are viewed.
+
+* **Base Media Path**: This setting controls where the application can find media (images and videos) when displaying posts. Set it to the path where the images are stored on the local computer; e.g. `C:\Users\<username>\Documents\tumblr\tumblr\media` or something similar. Without this setting, images/videos won't show in certain posts.
+* **Filter On**: Indicates whether posts should be filtered on the main page (i.e. only show read posts, or only show unread posts, or show everything). 
+* **Sort By**: Indicates how the data in the table should be sorted (i.e. by what column in the table).
+* **Sort Order**: Indicates how data should be sorted, ascending or descending.
+
+If the Filter On, Sort By, or Sort Order settings are ignored the main **Posts** page will still work fine (and any changed settings will be saved). 
+
+## Conversation Settings
+
+These settings control how conversations are displayed, and all must be specified.
+
+* **Tumblr Username**: The username you use on Tumblr
+* **URL for your Avatar**: The URL to where your Tumblr Avatar is located. The best way to find this is to open up the `messages.xml` file, and find a `<participant>` tag where your user is mentioned.
+
+## Upload Post XML
+
+This section is used for importing all posts into the application. Use the file chooser to upload the `posts.xml` file from the Tumblr export. *Uploading overwrites/destroys any data that had previously been uploaded.*
+
+## Upload Conversation XML
+
+This section is used for importing all conversations into the application. Use the file chooser to upload the `messages.xml` file from the Tumblr export. *Uploading overwrites/destroys any data that had previously been uploaded.*
+
+# Use TEV
+
+Once data has been imported into the application, it can be used to view posts and conversations.
+
+## Posts
+
+On the posts page there is a table listing all posts that have been imported. Clicking each post will open a pop-up window with a viewer, and will also mark the post **read**. Once a post has been marked read, it can be marked **unread** again, by clicking the **Mark Unread** button.
+
+The controls on this page (or on the **Settings** page) can be used to control how the table is sorted, and whether read, unread, or all posts are displayed.
+
+## Conversations
+
+On the conversations page is a word cloud listing all of the participants with whom you've had conversations in Tumblr. The number of messages exchanged with each user controls how big the name is in the cloud.
+
+Clicking any name from the word cloud will open a pop-up browser and display the conversation with that user.
