@@ -155,6 +155,8 @@ The controls on this page (or on the **Settings** page) can be used to control h
 
 ## Conversations
 
-On the conversations page is a word cloud listing all of the participants with whom you've had conversations in Tumblr. The number of messages exchanged with each user controls how big the name is in the cloud.
+On the conversations page is a word cloud listing all of the participants with whom you've had conversations in Tumblr. The number of messages exchanged with each user controls how big the name is in the cloud. 
+
+In the Tumblr export, users have `-deactivated` or `-deactivatedyyyymmdd` appended to their name if they have deactivated their accounts; TEV strips that back out of the name. So `wm4afs-deactivated` or `wm4afs-deactivated20190101` will simply become `wm4afs` which was the user's original Tumblr name.
 
 Clicking any name from the word cloud will open a pop-up browser and display the conversation with that user.
