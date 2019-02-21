@@ -47,11 +47,32 @@ Take the following steps:
 1. Tumblr will begin the process of exporting the content. This will take time; in Dec of 2018, when there was a max exodus from Tumblr, this process was often taking multiple _days_, though it should be quicker than that now that things have died down a bit.
 1. When the export is complete (Tumblr will send a notification to the registered email address), a new button will appear at the bottom of the same settings page for downloading the blog. Click it to download the export, which will be a big `ZIP` file.
 
-Once the ZIP file is downloaded, it can be extracted onto your local machine. Within the ZIP is a good amount of content, including an embedded ZIP of media, which can also be extracted at this time. Once the ZIP(s) are extracted, the following structure will exist:
+Once the ZIP file is downloaded, it can be extracted onto your local machine. 
+
+## Extracting the ZIP
+
+The file downloaded will have a long file name, with a random set of numbers and letters, before the `.zip` extension. Depending on the size of the blog downloaded it can be very large, but any program that works with ZIP files should work for unzipping the downloaded file. 
+
+Windows 10's out of the box capabilities for working with ZIP files don't seem to work, however. For users who are on bare-bones installations of Windows 10, without any ZIP-related programs installed, the file can be unzipped using **PowerShell**. Open a PowerShell window, navigate to the directory containing the ZIP file, and enter the following:
 
 ```
-main/
+Expand-Archive <long-file-name>.zip
+```
+
+This will create a sub-folder with the same name as the ZIP file (the long series of letters and numbers), into which will be extracted three files:
+
+* a `media` folder
+* a `messages.xml` file
+* a `posts.zip` file
+
+Use the same procedure to unzip the `posts.zip` file.
+
+Once the ZIP(s) are extracted, the following structure will exist:
+
+```
+<long folder name of letters and numbers>/
 ├── messages.xml
+├── posts.zip
 ├── media/
 │   └── images and videos are located here
 ├── posts/
@@ -60,7 +81,11 @@ main/
     └── html versions of posts
 ```
 
-The images and videos in the `media` folder are named according to the post within whey they fall; example, for a post #123 with a video, there will be `123.mp4`. Imaages, for some reason, are all duplicated, so a post #123 with two JPG images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`. For some reason, the images `123_0.jpg` and `123_2.jpg` are duplicates of each other, as are `123_1.jpg` and `123_3.jpg`. Same size and dimensions, same colour depths; they're just duplicates.)
+To finish cleaning everything up, the `posts.zip` file can be deleted, and the long folder name can be renamed to something more manageable.
+
+## Exploring the Contents
+
+The images and videos in the `media` folder are named according to the ID post within within which they appear; for example, for a video post #123 there will be a file named `123.mp4`. Images, for some reason, are all duplicated, so a photo post #123 with two JPG images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`. The images `123_0.jpg` and `123_2.jpg` will be duplicates of each other, as are `123_1.jpg` and `123_3.jpg`. Same size and dimensions, same colour depths; they're just duplicates.
 
 The HTML documents in the `html` folder are also named according to the post number, so post #123 will have a file named 123.html. These files are ignored by TEV. They also make no reference to the images/videos in the `media` folder, but instead reference the files as they're stored on Tumblr's servers.
 
