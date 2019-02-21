@@ -42,10 +42,10 @@ Tumblr provides a facility for exporting a user's content, including blog posts 
 Take the following steps:
 
 1. Open Tumblr on a web browser, and log in if necessary
-1. Go to the **Settings** page: Click the icon of a person in the top right-hand corner of the page; Choose the Settings menu; Along the right side of the page there will be various options (Account, Dashboard, Notifications, ...), along with a list of one or more blogs (depending how many the user has created); click the appropriate blog.
+1. Go to the **Settings** page: Click the icon of a person in the top right-hand corner of the page; Choose the Settings menu; Along the right side of the page there will be various options (**Account**, **Dashboard**, **Notifications**, ...), along with a list of one or more blogs (depending how many the user has created); click the blog to be exported.
 1. At the bottom of the settings page for the blog will be a button to **Export** the blog; click it.
-1. Tumblr will begin the process of exporting the blog. This will take time; depending on the blog size, it could be two or three days before the export is ready.
-1. When the export is complete (Tumblr will send a notification to the registered email address), a new button will appear at the bottom of the same settings page, to download the blog. Click it to download the export, which will be a big `ZIP` file.
+1. Tumblr will begin the process of exporting the content. This will take time; in Dec of 2018, when there was a max exodus from Tumblr, this process was often taking multiple _days_, though it should be quicker than that now that things have died down a bit.
+1. When the export is complete (Tumblr will send a notification to the registered email address), a new button will appear at the bottom of the same settings page for downloading the blog. Click it to download the export, which will be a big `ZIP` file.
 
 Once the ZIP file is downloaded, it can be extracted onto your local machine. Within the ZIP is a good amount of content, including an embedded ZIP of media, which can also be extracted at this time. Once the ZIP(s) are extracted, the following structure will exist:
 
