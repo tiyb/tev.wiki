@@ -119,14 +119,6 @@ Started TevApplication in 1.322 seconds (JVM running for 2380.857)
 
 Once this message has appeared, open a web browser (any *should* do, though Firefox seems to have issues with media; Chrome is recommended), and navigate to `http://localhost:8080`, which should present a page, indicating that there are no posts yet.
 
-### Troubleshooting
-
-The application runs via a web server, which it assumes will run on port `8080`. If the machine already has a web server running, however, port `8080` may already be used up. If this is the case, the application can be forced to use another port. For example, to have it run on port 8090, use the following to start the application instead:
-
-```
-java -Dserver.port=8090 -jar tev-v2.0.0-alpha.jar
-```
-
 ## Stop the application
 
 When you're done working with the application, go back to the command prompt and press *Ctrl+c* to stop it. A couple of additional messages will appear, similar to the following, and then the application will be shut down:
@@ -185,3 +177,27 @@ On the conversations page is a word cloud listing all of the participants with w
 In the Tumblr export, users have `-deactivated` or `-deactivatedyyyymmdd` appended to their name if they have deactivated their accounts; TEV strips that back out of the name. So `wm4afs-deactivated` or `wm4afs-deactivated20190101` will simply become `wm4afs` which was the user's original Tumblr name.
 
 Clicking any name from the word cloud will open a pop-up browser and display the conversation with that user.
+
+## Troubleshooting
+
+There are a couple of things users can do to fix the application, if it's behaving badly.
+
+### Updating the application
+
+TEV operates out of a web browser, and, as such, some of the code for the TEV application runs inside the browser. This means that some of the application's code gets cached in the browser. From a performance standpoint this is a good thing, but it can cause problems when updates are made to the application, since older versions of the code may be cached in the browser.
+
+Anytime a new version of the TEV application is downloaded, go to the main page (the index, or post listing page), and press *Ctrl+F5* to force the browser to re-download any files that may previously have been cached. To be safe, the same should be done on the Conversations and Settings pages.
+
+### Fixing the HTTP listening port
+
+The application runs via a web server, which it assumes will run on port `8080`. If the machine already *has* a web server running, however, port `8080` may already be taken. If this is the case, the application can be forced to use another port. For example, to have it run on port 8090, use the following to start the application instead:
+
+```
+java -Dserver.port=8090 -jar tev-v2.0.0-alpha.jar
+```
+
+### Cleaning the Database
+
+The first time the application is started, it creates a database. This database is placed in directory named `hsql/` under the directory where the application's `JAR` file resides. All of the application's data can be removed by deleting that `hsql/` directory and its contents. The next time the application is started, a new, clean database will be created.
+
+Of course the previously saved post, conversation, and settings data will all be wiped out, and the application will start from scratch.
