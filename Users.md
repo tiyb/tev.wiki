@@ -115,7 +115,7 @@ This will start the underlying **Spring Boot** technology, and a number of messa
 Started TevApplication in 1.322 seconds (JVM running for 2380.857)
 ```
 
-*Do not* close the command prompt at this point, as it needs to continue running.
+The actual amount of time will vary, but the message will be similar to this. *Do not* close the command prompt at this point, as it needs to continue running.
 
 Once this message has appeared, open a web browser (any *should* do, though Firefox seems to have issues with media; Chrome is recommended), and navigate to `http://localhost:8080`, which should present a page, indicating that there are no posts yet.
 
@@ -147,10 +147,12 @@ If the Filter On, Sort By, or Sort Order settings are ignored the main **Posts**
 
 ## Conversation Settings
 
-These settings control how conversations are displayed, and all must be specified.
+These settings control how conversations are displayed:
 
 * **Tumblr Username**: The username you use on Tumblr
-* **URL for your Avatar**: The URL to where your Tumblr Avatar is located. The best way to find this is to open up the `messages.xml` file, and find a `<participant>` tag where your user is mentioned.
+* **URL for your Avatar**: The URL to where your Tumblr Avatar is located
+
+The values are **read-only**. When the conversation XML file is imported, the application will automatically determine these two values.
 
 ## Upload Post XML
 
