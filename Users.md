@@ -168,9 +168,17 @@ Once data has been imported into the application, it can be used to view posts a
 
 ## Posts
 
-On the posts page there is a table listing all posts that have been imported. Clicking each post will open a pop-up window with a viewer, and will also mark the post **read**. Once a post has been marked read, it can be marked **unread** again, by clicking the **Mark Unread** button.
+On the posts page there is a table listing all posts that have been imported. Clicking each post will open a window with a viewer -- either on the side, in "reading pane" format, or as a pop-up window -- and will also mark the post **read**. Once a post has been marked read, it can be marked **unread** again, by clicking the **Mark Unread** link.
 
 The controls on this page (or on the **Settings** page) can be used to control how the table is sorted, and whether read, unread, or all posts are displayed.
+
+### Viewing Posts: Images
+
+One special note is on viewing image posts. Not all of the images get exported, some get missed. The good news, however, is that the posts XML from Tumblr has the original links to the photos on Tumblr's website; they're not "linked" to the downloaded media. 
+
+For this reason, the screen for viewing Photo posts also includes a button for "fixing" a photo post by going to Tumblr, fetching the live images associated with the post, downloading them, renaming them to be consistent with the other photos downloaded (since TEV depends on that format), and refreshing the viewer page to show the newly downloaded images. 
+
+This process won't always work, but it's one more attempt to do what Tumblr's export originally failed to do.
 
 ## Conversations
 
