@@ -91,9 +91,11 @@ The HTML documents in the `html` folder are also named according to the post num
 
 # Download the TEV application
 
-With the export downloaded from Tumblr, the TEV application can be downloaded. Navigate to the [TEV Releases page](https://github.com/tiyb/tev/releases) and download the `JAR` file for the latest release. (You can also go directly to the [latest release](https://github.com/tiyb/tev/releases/latest).)
+With the export downloaded from Tumblr, the TEV application can be downloaded. Navigate to the [TEV Releases page](https://github.com/tiyb/tev/releases) and download the `JAR` file for the desired version of the application. (You can also go directly to the [latest release](https://github.com/tiyb/tev/releases/latest) page, which is usually the desired version.)
 
 Download the `JAR` file anywhere on the local computer; the specific location doesn't matter, *except* that it will be creating a small data store of all of the information it gathers about the blog, so it might be a good idea to download it to a drive with enough disk space to run.
+
+**Depending on the version of the virus scanner being used, this download might take a long time -- or *seem* to take a long time -- because it takes a while for some virus scanning applications to scan the entire `JAR` file.**
 
 ## Run the application
 
