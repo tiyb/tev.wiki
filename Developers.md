@@ -1,32 +1,41 @@
-TEV was created as a hobby project, and there are many improvements that could be made. This page gives a bit of a description as to how the application was built, as a reference to help developers get started.
+TEV was created as a hobby project, and there are many improvements that could be made. This page gives a bit of a description as to how the application was built, to serve as a reference to help developers get started.
 
-The application was built in **Spring Boot**. There is an underlying **HSQLDB** database, where data is stored, and a REST interface with APIs to access that database. On top of this is a web-based interface, built in **jQuery** and **Thymeleaf**.
+# Technologies
+
+The application was built in **Spring Boot**. There is an underlying **HSQLDB** database, and a REST interface with APIs to access that database. On top of this is a web-based interface built in **jQuery** and **Thymeleaf**.
 
 ```
-    +--------------------------+
-    |          jQuery          |
-    +--------------------------+
-    +---------------+       |
-    |   Thymeleaf   |       |
-    +---------------+       |
-    +--------------------------+
-    |         REST API         |
-    +--------------------------+
-    +--------------------------+
-    |           HSQL           |
-    +--------------------------+
+    +--------------------------------------+
+    |               BROWSER                |
+    +--------------------------------------+
+    +--------------------------+     |
+    |          jQuery          |     |
+    +--------------------------+     |
+    +---------------+       |        |
+    |   Thymeleaf   |       |        |
+    +---------------+       v        v
+    +--------------------------------------+
+    |         REST API                     |
+    +--------------------------------------+
+    +--------------------------------------+
+    |           HSQL                       |
+    +--------------------------------------+
 ```
 
-This control of the DB via the RESTful APIs is rigidly maintained; for example, Thymeleaf never directly accesses the database, it only does so via the RESTful APIs, and jQuery does sometimes access data directly via the RESTful APIs, but also has no access to the database itself.
+Access to the DB via the RESTful APIs is rigidly maintained; no code other than the REST API talks to the DB. Both Thymeleaf and jQuery access data via the RESTful APIs.
 
 Because Spring Boot was chosen as the implementation technology, the majority of the application is documented via its JavaDoc, which can be found at [the project's github.io site](https://tiyb.github.io/tev/apidocs/).
+
+# Areas for Contributions
+
+The following sections go into some of the obvious areas where developers could easily lend their support, and augment the application.
 
 ## Internationalization (i18n)
 
 One of the main areas where the application could be augmented is by adding additional languages to the user interface. There are two main places to look, to add a new language to the application, each of which contains `messages.properties` files for different languages:
 
-* The `src/main/resources/` directory has messages for most of the application
-* The `src/main/resources/static/js/i18n/` directory has messages specifically used on the client by jQuery
+* The `src/main/resources/` directory has messages used in the "server" (mostly in Thymeleaf)
+* The `src/main/resources/static/js/i18n/` directory has messages used on the client by jQuery, via the **jQuery i18n Properties** library.
 
 Each of these directories would contain multiple `messages_xx.properties` files, one for each language, with a **default** `messages.properties` which is used for US English.
 
@@ -36,7 +45,7 @@ To ensure that all properties are covered, the contents of the default `messages
 
 ## Styling
 
-A very simplistic approach was taken to styling the application, whereby much of the style are simply out-of-the-box jQuery styles. Styles can be enhanced, however, and there are two places where the styling is controlled, both of which are contained in the `src/main/resources/static/css/` directory:
+A very simplistic approach was taken to styling the application, whereby much of the styling is simply out-of-the-box jQuery styling. Styles can be enhanced, however, and there are two places where the styling is controlled, both of which are contained in the `src/main/resources/static/css/` directory:
 
 * `style.css` controls style for the main application, which is very jQuery-like in its look and feel
 * `postviewer.css` controls style for the viewers (conversations, images, q&a posts, ...), and is intended to be very Tumblr-like
