@@ -134,6 +134,8 @@ HikariPool-3 - Shutdown completed.
 
 Data saved by the application will be retained. When it is restarted (by executing the `java -jar ...` command above), the data will still be there.
 
+The following sections talk about using the application itself.
+
 # Import the content into the application
 
 Now that the application is up and running, Tumblr content can be imported into the application. Go to the **Settings** page (via the menu in the application's header). There are a few pieces here to fill in:
@@ -184,13 +186,21 @@ On the posts page there is a table listing all posts that have been imported. Cl
 
 The controls on this page (or on the **Settings** page) can be used to control how the table is sorted, and whether read, unread, or all posts are displayed.
 
-### Viewing Posts: Images
+### Image Posts
+
+When viewing a **Photo** post, you can click on any image to have just that image showing up in a new window. (Often as a new tab on the main browser window.) The image will be resized to be as large as possible within the viewing area (but no larger). Pressing *Esc* will close that window.
+
+### Image Posts: Fixing Missing Images
 
 One special note is on viewing image posts. Not all of the images get exported, some get missed. The good news, however, is that the post XML from Tumblr has the original links to the photos on Tumblr's website; they're not "linked" to the downloaded media. 
 
 For this reason, the screen for viewing Photo posts also includes a button for "fixing" a photo post by going to Tumblr, fetching the live images associated with the post, downloading them, renaming them to be consistent with the other photos downloaded (since TEV depends on that format), and refreshing the viewer page to show the newly downloaded images. 
 
 This process won't always work, but it's one more attempt to do what Tumblr's export originally failed to do.
+
+### Image Posts vs. Regular Posts
+
+Unfortunately, many posts, even those that contain only images, will be labeled as "Regular" posts by Tumblr. Any special functionality the application has for fixing images, or displaying images in a new window, will not work for "Regular" posts.
 
 ## Conversations
 
