@@ -250,6 +250,5 @@ Of course the previously saved post, conversation, and settings data will all be
 
 There are a few special tricks you can perform from a web browser, to perform some housekeeping tasks not available from the application's user interface. The following examples assume the application is running on port `8080`; if this is not the case, substitute the correct port in the URLs below.
 
-* To compact the application's data file -- the file that holds all of the posts and conversations -- open the browser and load `http://localhost:8080/admintools/compressDB`. Anecdotally, this may not do much, unfortunately.
 * To mark all posts in the database as "read," open the browser and load `http://localhost:8080/admintools/posts/markAllRead`
 * To mark all posts in the database as "un-read," open the browser and load `http://localhost:8080/admintools/posts/markAllUnread`
