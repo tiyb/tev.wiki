@@ -252,3 +252,9 @@ There are a few special tricks you can perform from a web browser, to perform so
 
 * To mark all posts in the database as "read," open the browser and load `http://localhost:8080/admintools/posts/markAllRead`
 * To mark all posts in the database as "un-read," open the browser and load `http://localhost:8080/admintools/posts/markAllUnread`
+
+### Extraneous images
+
+As mentioned, the images in the `media` folder from the Tumblr extract are all duplicated, so a photo post  with an ID of `123` with two JPG images will have `123_0.jpg`, `123_1.jpg`, `123_2.jpg`, and `123_3.jpg`. The images `123_0.jpg` and `123_2.jpg` will be duplicates of each other, as are `123_1.jpg` and `123_3.jpg`. Same size and dimensions, same colour depths; they're just duplicates.
+
+For this reason, an admin API is included that can go through all of the images and delete the duplicates. It can be accessed at `http://localhost:8080/admintools/posts/cleanImagesOnHD`
