@@ -237,7 +237,7 @@ Anytime a new version of the TEV application is downloaded, go to the Posts page
 The application runs via a web server running on the local computer, which it attempts to run on port `8080`. If the machine already *has* a web server running, however, port `8080` may already be taken. If this is the case, the application can be forced to use another port. For example, to have it run on port 8090, use the following to start the application instead:
 
 ```
-java -Dserver.port=8090 -jar tev-v2.0.0-alpha.jar
+java -jar tev-v2.0.0-alpha.jar --server.port=8090
 ```
 
 ## Cleaning the Database
